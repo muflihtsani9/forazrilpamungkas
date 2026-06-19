@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="A love story written for Azril." />
+  <meta name="theme-color" content="#030008" />
+  <title>Azril. — I would still choose you</title>
+
+  <!-- Preconnect -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/effects.css" />
+
+  <style>
+    /* Critical above-fold paint */
+    html { background: #030008; }
+  </style>
+</head>
+<body>
+
+  <!-- ─── CURSOR ──────────────────────────────────────────── -->
+  <div class="cursor" aria-hidden="true"></div>
+  <div class="cursor-follower" aria-hidden="true"></div>
+
+  <!-- ─── FIXED LAYERS ────────────────────────────────────── -->
+  <canvas id="galaxy-canvas" aria-hidden="true"></canvas>
+  <canvas id="three-canvas" aria-hidden="true"></canvas>
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <div class="noise-overlay" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- ─── PRELOADER ───────────────────────────────────────── -->
+  <div id="preloader" role="progressbar" aria-label="Loading experience">
+    <div class="preloader__bg"></div>
+    <div class="preloader__rings">
+      <div class="preloader__ring-outer"></div>
+      <div class="preloader__ring-mid"></div>
+    </div>
+
+    <div class="preloader__content">
+      <span class="preloader__heart">♡</span>
+      <div class="preloader__ring" aria-hidden="true"></div>
+      <p class="preloader__quote"></p>
+      <div>
+        <div class="preloader__bar">
+          <div class="preloader__bar-fill"></div>
+        </div>
+        <span class="preloader__percent">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── NAVIGATION ──────────────────────────────────────── -->
+  <nav class="nav" aria-label="Main navigation">
+    <a href="#hero" class="nav__logo">Azril.</a>
+    <ul class="nav__links" role="list">
+      <li><a href="#letter-1" class="hover-line">Letter</a></li>
+      <li><a href="#timeline" class="hover-line">Reasons</a></li>
+      <li><a href="#gallery" class="hover-line">Gallery</a></li>
+      <li><a href="#finale" class="hover-line">Final Message</a></li>
+    </ul>
+  </nav>
+
+  <!-- ─── NAV DOTS ─────────────────────────────────────────── -->
+  <nav class="nav-dots" aria-label="Section navigation"></nav>
+
+  <!-- ─── AUDIO PLAYER (injected by audio-system.js) ──────── -->
+
+  <!-- ════════════════════════════════════════════════════════
+       MAIN EXPERIENCE
+       ════════════════════════════════════════════════════════ -->
+  <main>
+
+    <!-- ─── HERO ──────────────────────────────────────────── -->
+    <section class="hero" id="hero" data-scene="hero">
+      <div class="hero__particles" aria-hidden="true"></div>
+
+      <div class="hero__inner">
+        <div class="hero__badge">
+          <span>For Azril Pamungkas Subchan</span>
+        </div>
+
+        <h1 class="hero__headline t-hero glow-text" style="font-size: 3rem; margin-bottom: 2rem;">
+          <span class="line">If love is about</span>
+          <span class="line">choosing someone <em>every day,</em></span>
+          <span class="line">then I would still <em style="color:var(--clr-pink-soft);">choose you.</em></span>
+        </h1>
+
+        <p class="hero__sub" style="font-size: 1.1rem; max-width: 600px; line-height: 1.8;">
+          Sebelum kamu membaca semuanya, ada satu hal yang paling ingin aku sampaikan.<br/><br/>
+          <strong>Happy PROKERtulation yaa, sayang.</strong><br/><br/>
+          Aku bangga banget sama kamu karena kamu sudah berhasil melaksanakan prokermu.<br/>
+          Semoga setelah ini kamu terus berkembang. Terus belajar. Terus berproses.<br/>
+          Dan pastinya kita akan selalu bisa berkembang dan bangkit bersama.
+        </p>
+
+        <div class="hero__cta">
+          <a href="#letter-1" class="btn btn-primary" data-magnetic>
+            Scroll down, sayang ♡
+          </a>
+        </div>
+      </div>
+
+      <div class="hero__scroll-hint" aria-hidden="true">
+        <span>scroll</span>
+        <div class="hero__scroll-arrow"></div>
+      </div>
+
+      <div class="orb-decoration orb-violet" style="width:600px;height:600px;top:-20%;right:-15%;opacity:0.5;"></div>
+      <div class="orb-decoration orb-pink" style="width:400px;height:400px;bottom:-10%;left:-8%;opacity:0.4;"></div>
+    </section>
+
+    <!-- ─── LOVE LETTER 1 ───────────────────────────────────── -->
+    <section class="love-letter" id="letter-1" data-scene="love-letter">
+      <div class="section-number" aria-hidden="true">01</div>
+      <div class="letter__spotlight" aria-hidden="true"></div>
+
+      <div class="love-letter__inner">
+        <header class="section-header">
+          <p class="t-label section-header__eyebrow" data-reveal="fade-up">
+            A Letter For You
+          </p>
+          <div class="section-divider"></div>
+          <h2 class="t-section-title section-header__title" data-reveal="fade-up">
+            My Dearest<br /><em style="font-style:italic;color:var(--clr-pink-soft);">Azril</em>
+          </h2>
+        </header>
+
+        <div class="love-letter__paper glass-card">
+          <span class="letter__salutation">Kalau ada satu hal yang selalu aku syukuri dalam hidupku, mungkin itu adalah pernah mengenalmu.</span>
+
+          <div class="letter__body">
+            <p>Karena dari sekian banyak orang yang datang dan pergi, kamu adalah salah satu orang yang berhasil meninggalkan rumah di dalam hatiku.</p>
+            <p>Aku tahu mungkin hidup tidak selalu mudah untukmu. Aku tahu ada banyak hal yang kamu simpan sendiri. Ada banyak lelah yang tidak kamu ceritakan. Ada banyak beban yang kamu pilih untuk pikul sendirian. Dan ada banyak perasaan yang sulit kamu ungkapkan dengan kata-kata.</p>
+            <p>Tapi justru karena itu aku semakin mengagumimu. Aku melihat bagaimana kamu terus berusaha meskipun lelah. Aku melihat bagaimana kamu tetap berjalan meskipun jalannya tidak selalu mudah. Aku melihat bagaimana kamu selalu ingin membuat orang-orang yang kamu sayangi bahagia, terutama mamahmu.</p>
+            <p>Dan setiap kali melihat itu, aku selalu merasa bangga. Bangga karena aku mengenal seseorang sepertimu. Bangga karena aku pernah menjadi bagian dari perjalananmu. Dan bangga karena di tengah semua hal yang pernah terjadi, kamu tetap menjadi seseorang yang memiliki hati yang begitu baik.</p>
+            <p>Kadang aku berharap kamu bisa melihat dirimu dari mataku. Supaya kamu tahu betapa berharganya dirimu. Supaya kamu tahu bahwa kamu sudah berkembang jauh lebih banyak daripada yang kamu sadari. Supaya kamu tahu bahwa ada seseorang yang selalu melihat usaha-usahamu, bahkan saat kamu merasa tidak ada yang memperhatikannya. Dan orang itu adalah aku. Aku melihat semuanya, sayang.</p>
+            <p>Aku melihat perjuanganmu. Aku melihat ketulusanmu. Aku melihat luka-lukamu. Aku melihat semua bagian dari dirimu yang sering kamu sembunyikan dari dunia. Dan entah bagaimana, semua itu justru membuatku semakin menyayangimu.</p>
+            <p>Aku tidak tahu bagaimana cerita kita nantinya. Aku tidak tahu apa yang akan terjadi di masa depan. Tapi jika ada satu hal yang tidak pernah berubah, itu adalah doaku untukmu. Aku selalu ingin kamu bahagia. Aku selalu ingin kamu baik-baik saja. Aku selalu ingin kamu menemukan alasan untuk tersenyum, bahkan di hari-hari yang terasa berat.</p>
+            <p>Dan jika suatu hari nanti hidup membuatmu lelah. Jika suatu hari nanti kamu merasa tersesat. Jika suatu hari nanti kamu merasa membawa terlalu banyak kesalahan. Pulang ya, sayang. Karena di dalam hatiku, akan selalu ada tempat yang mendoakanmu. Dengan bangga. Dengan tulus. Dan dengan cinta.</p>
+          </div>
+
+          <span class="letter__sign">Forever yours,</span>
+        </div>
+      </div>
+
+      <div class="orb-decoration orb-violet" style="width:700px;height:700px;top:-20%;left:-15%;opacity:0.25;"></div>
+    </section>
+
+    <!-- ─── TIMELINE (REASONS) ────────────────────────────── -->
+    <section class="timeline" id="timeline" data-scene="timeline">
+      <div class="section-number" aria-hidden="true">02</div>
+      <div class="container">
+        <header class="section-header">
+          <p class="t-label section-header__eyebrow" data-reveal="fade-up">
+            Reasons Why I Love You
+          </p>
+          <div class="section-divider"></div>
+          <h2 class="t-section-title section-header__title" data-reveal="fade-up">
+            Pieces Of<br /><em style="font-style:italic;color:var(--clr-pink-soft);">My Heart</em>
+          </h2>
+          <p class="section-header__desc t-body" data-reveal="fade-up">
+            Dari semua alasan yang bisa aku tuliskan. Dari semua hal yang bisa aku kagumi. Pada akhirnya, alasan terbesarku tetap sama. Aku mencintaimu karena kamu adalah Azril.
+          </p>
+        </header>
+
+        <div class="timeline__inner">
+          <div class="timeline__glow-line" aria-hidden="true"></div>
+          <div class="timeline__items"></div>
+          <!-- Items injected by JS -->
+        </div>
+      </div>
+
+      <div class="orb-decoration orb-blue" style="width:500px;height:500px;top:30%;left:-10%;opacity:0.3;"></div>
+    </section>
+
+    <!-- ─── GALLERY ───────────────────────────────────────── -->
+    <section class="gallery" id="gallery" data-scene="gallery">
+      <div class="section-number" aria-hidden="true">03</div>
+      <div class="container">
+        <header class="section-header">
+          <p class="t-label section-header__eyebrow" data-reveal="fade-up">
+            Some memories are too precious to be forgotten
+          </p>
+          <div class="section-divider"></div>
+          <h2 class="t-section-title section-header__title" data-reveal="fade-up">
+            Our Little<br /><em style="font-style:italic;color:var(--clr-violet-soft);">Gallery</em>
+          </h2>
+          <p class="section-header__desc t-body" data-reveal="fade-up">
+            Karena dari semua tempat yang pernah aku temui, kamu selalu terasa seperti rumah.
+          </p>
+        </header>
+
+        <div class="gallery__grid" role="list">
+          <!-- ─── FOTO 1 ── -->
+          <div class="gallery__card" data-reveal="fade-up">
+            <div class="gallery__card-inner">
+              <img class="gallery__photo" src="assets/images/img1.jpeg" alt="The Beginning" loading="lazy" />
+              <div class="gallery__caption">
+                <span class="gallery__caption-text">Aku tidak pernah tahu bahwa seseorang yang awalnya hanya bagian kecil dari hariku, perlahan akan menjadi seseorang yang begitu berarti dalam hidupku.</span>
+                <span class="gallery__caption-tag">#TheBeginning</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ─── FOTO 2 ── -->
+          <div class="gallery__card" data-reveal="fade-up">
+            <div class="gallery__card-inner">
+              <img class="gallery__photo" src="assets/images/img2.jpeg" alt="The Comfort" loading="lazy" />
+              <div class="gallery__caption">
+                <span class="gallery__caption-text">Terima kasih karena pernah menjadi tempat yang membuatku merasa aman, didengar, dan tidak sendirian.</span>
+                <span class="gallery__caption-tag">#TheComfort</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ─── FOTO 3 ── -->
+          <div class="gallery__card" data-reveal="fade-up">
+            <div class="gallery__card-inner">
+              <img class="gallery__photo" src="assets/images/img3.jpeg" alt="The Laughter" loading="lazy" />
+              <div class="gallery__caption">
+                <span class="gallery__caption-text">Di antara semua hal yang terjadi, salah satu hal yang paling aku syukuri adalah pernah tertawa bersamamu. Dan sampai hari ini, kenangan itu masih terasa hangat.</span>
+                <span class="gallery__caption-tag">#TheLaughter</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ─── FOTO 4 ── -->
+          <div class="gallery__card" data-reveal="fade-up">
+            <div class="gallery__card-inner">
+              <img class="gallery__photo" src="assets/images/img4.jpeg" alt="The Hope" loading="lazy" />
+              <div class="gallery__caption">
+                <span class="gallery__caption-text">Mungkin aku tidak bisa mengulang waktu. Tapi jika ada satu hal yang masih aku simpan sampai hari ini, itu adalah harapan. Bahwa semua hal baik akan menemukan jalannya kembali.</span>
+                <span class="gallery__caption-tag">#TheHope</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ─── FOTO 5 ── -->
+          <div class="gallery__card" data-reveal="fade-up">
+            <div class="gallery__card-inner">
+              <img class="gallery__photo" src="assets/images/img5.jpeg" alt="The Growth" loading="lazy" />
+              <div class="gallery__caption">
+                <span class="gallery__caption-text">Aku berharap kita terus bertumbuh. Menjadi pribadi yang lebih baik. Lebih kuat. Lebih dewasa. Lebih mampu mencintai dengan cara yang sehat.</span>
+                <span class="gallery__caption-tag">#TheGrowth</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ─── FOTO 6 ── -->
+          <div class="gallery__card" data-reveal="fade-up">
+            <div class="gallery__card-inner">
+              <img class="gallery__photo" src="assets/images/img6.jpeg" alt="The Home" loading="lazy" />
+              <div class="gallery__caption">
+                <span class="gallery__caption-text">Karena dari semua tempat yang pernah aku temui, kamu selalu terasa seperti rumah.</span>
+                <span class="gallery__caption-tag">#TheHome</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="orb-decoration orb-pink" style="width:600px;height:600px;bottom:-10%;right:-10%;opacity:0.35;"></div>
+    </section>
+
+    <!-- ─── LOVE LETTER 2 (If You Ever Read This) ───────────── -->
+    <section class="love-letter" id="letter-2" data-scene="love-letter">
+      <div class="letter__spotlight" aria-hidden="true"></div>
+
+      <div class="love-letter__inner">
+        <header class="section-header">
+          <p class="t-label section-header__eyebrow" data-reveal="fade-up">
+            If You Ever Read This
+          </p>
+          <div class="section-divider"></div>
+          <h2 class="t-section-title section-header__title" data-reveal="fade-up">
+            What<br /><em style="font-style:italic;color:var(--clr-pink-soft);">Remains</em>
+          </h2>
+        </header>
+
+        <div class="love-letter__paper glass-card">
+          <span class="letter__salutation">Jika suatu hari nanti kamu membaca ini,</span>
+
+          <div class="letter__body">
+            <p>Aku harap kamu tahu bahwa aku tidak pernah melihatmu sebagai kumpulan kesalahanmu.</p>
+            <p>Aku melihatmu sebagai seseorang yang pernah berusaha. Seseorang yang pernah mencintai. Seseorang yang pernah menjadi rumah. Dan seseorang yang masih aku doakan hingga hari ini.</p>
+            <p>Karena sejauh apa pun langkahmu pergi, sebagian hatiku masih mengenal jalan pulang menuju kamu.</p>
+            <hr style="opacity:0.2; margin: 2rem 0;"/>
+            <p><strong>One Last Thing</strong></p>
+            <p>Sebelum halaman ini berakhir, ada satu hal yang ingin aku titipkan untukmu. Bukan tentang masa lalu. Bukan tentang siapa yang benar atau salah. Bukan tentang semua hal yang pernah melukai kita. Melainkan tentang apa yang masih tersisa di dalam hatiku.</p>
+            <p>Yang tersisa adalah rasa bangga. Karena aku melihat bagaimana kamu terus berjuang.<br/>
+            Yang tersisa adalah rasa kagum. Karena aku melihat bagaimana kamu terus bertumbuh.<br/>
+            Yang tersisa adalah rasa syukur. Karena aku pernah dipertemukan dengan seseorang sepertimu.<br/>
+            Dan yang tersisa adalah rasa sayang. Rasa sayang yang bahkan waktu pun belum berhasil menghapusnya.</p>
+            <p>Aku tidak tahu apakah kita akan menemukan jalan yang sama lagi. Aku tidak tahu apakah semesta akan mempertemukan langkah kita kembali. Aku tidak tahu bagaimana akhir dari cerita kita. Tapi aku tahu satu hal. Jika suatu hari nanti aku diminta menyebutkan seseorang yang pernah membuatku belajar banyak tentang cinta, tentang bertahan, tentang kehilangan, dan tentang harapan, aku akan menyebut namamu.</p>
+            <p><strong>Until Then...</strong></p>
+            <p>Jangan terlalu keras pada dirimu sendiri. Jangan lupa beristirahat. Jangan lupa bahwa kamu juga pantas dicintai. Jangan lupa bahwa kamu sudah berkembang jauh lebih baik daripada yang kamu sadari. Dan jangan lupa bahwa ada seseorang yang akan selalu bangga padamu.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── FINALE ────────────────────────────────────────── -->
+    <section class="finale" id="finale" data-scene="finale">
+      <div class="section-number" aria-hidden="true">04</div>
+      <div class="finale__bg-glow" aria-hidden="true"></div>
+
+      <div class="love-letter__inner" style="margin-top: -100px; z-index: 10; position: relative;">
+        <div class="love-letter__paper glass-card" data-reveal="fade-up">
+          <span class="letter__salutation">Final Message</span>
+          <div class="letter__body">
+            <p><strong>Azril,</strong></p>
+            <p>Aku tahu kita sama-sama pernah terluka. Aku tahu ada hal-hal yang terjadi yang mungkin tidak bisa begitu saja kita lupakan. Dan aku juga tahu aku tidak selalu menjadi orang yang mudah untuk dicintai. Aku minta maaf karena dulu aku memilih untuk tidak bertemu denganmu. Sampai sekarang aku masih sering berpikir tentang itu. Aku tahu keputusan itu mungkin menjadi salah satu alasan kenapa kita akhirnya berada sejauh ini. Tapi kalau ada satu hal yang tidak pernah berubah, itu adalah keyakinanku tentang kita.</p>
+            <p>Aku tidak pernah melihat kita sebagai cerita yang selesai. Mungkin berantakan, mungkin terluka, mungkin sedang tersesat, tapi tidak selesai. Karena setiap kali aku melihatmu, yang aku lihat bukan hanya kesalahan-kesalahan yang pernah terjadi. Aku melihat seseorang yang selalu berusaha. Seseorang yang tetap berjalan meskipun lelah. Seseorang yang rela memikul banyak hal sendirian demi orang-orang yang dia sayangi. Dan entah kenapa, dari dulu sampai sekarang, itu selalu membuatku bangga.</p>
+            <p>Aku tahu aku bukan perempuan yang sempurna. Aku tahu aku punya banyak kekurangan, banyak ketakutan, dan banyak hal yang masih harus aku perbaiki. Aku juga tahu aku pernah terlalu takut kehilanganmu sampai tanpa sadar menjadi terlalu protektif. Tapi kalau ada satu hal yang ingin aku lakukan sekarang, itu adalah bertumbuh. Aku ingin belajar mencintaimu dengan lebih baik. Aku ingin belajar mempercayaimu lebih banyak. Aku ingin belajar menjadi seseorang yang bisa berjalan di sampingmu, bukan seseorang yang terus-menerus takut kamu pergi.</p>
+            <p>Karena semakin aku memikirkan semuanya, semakin aku sadar bahwa yang aku inginkan bukan hubungan yang sempurna. Aku hanya ingin kita. Aku ingin kita yang sama-sama berjuang menyelesaikan pendidikan kita. Aku ingin kita yang sama-sama mengejar mimpi masing-masing lalu saling bercerita tentang bagaimana hari kita berjalan. Aku ingin kita yang tumbuh dewasa bersama, belajar dari kesalahan bersama, dan suatu hari nanti melihat ke belakang sambil berkata, "ternyata kita berhasil melewati semuanya."</p>
+            <p>Mungkin terdengar sederhana. Tapi bagiku itu adalah masa depan yang indah.</p>
+            <p>Dan kalau kamu bertanya apa yang masih membuatku bertahan sampai hari ini, jawabannya adalah karena aku masih bisa melihat masa depan itu. Aku masih bisa melihat kamu di dalamnya. Aku masih bisa membayangkan kita duduk bersama setelah semua badai ini berlalu, lalu tertawa karena dulu kita sempat berpikir bahwa semuanya akan berakhir di sini.</p>
+            <p>Aku tidak mengatakan bahwa semuanya akan mudah. Aku tidak mengatakan bahwa luka itu tidak ada. Aku tidak mengatakan bahwa kita tidak perlu memperbaiki banyak hal. Tapi aku mengatakan bahwa aku masih yakin.</p>
+            <p>Yakin bahwa dua orang yang pernah saling menyayangi sebesar ini tidak harus berakhir karena kesalahan mereka. Yakin bahwa kita masih bisa belajar. Yakin bahwa kita masih bisa bertumbuh. Yakin bahwa kita masih bisa memilih satu sama lain lagi.</p>
+            <p>Jadi kalau suatu hari nanti kamu merasa ragu, tolong ingat satu hal. Aku tidak menunggu versi dirimu yang sempurna. Aku tidak menunggu hidup menjadi mudah. Aku hanya menunggu kesempatan untuk kembali berjalan bersamamu.</p>
+            <p>Karena sampai hari ini, setelah semua yang terjadi, aku masih percaya bahwa tempat yang paling ingin aku tuju adalah tempat yang ada kamu di dalamnya.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="finale__inner" style="margin-top: 100px;">
+        <span class="finale__heart" aria-hidden="true">♡</span>
+        <h2 class="finale__quote t-hero glow-text">
+          Yuk<br /><em>pulang.</em>
+        </h2>
+        <p class="finale__sub t-label" style="margin-top:40px;">
+          Tyas
+        </p>
+
+        <div style="margin-top:60px;">
+          <a href="#hero" class="btn btn-primary pulse-glow" data-magnetic>
+            Kembali ke atas ♡
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ─── FOOTER ────────────────────────────────────────────── -->
+  <footer>
+    <p>made with devotion &amp; too many sleepless nights &nbsp;·&nbsp; Tyas ♡</p>
+  </footer>
+
+  <!-- ════════════════════════════════════════════════════════
+       SCRIPTS
+       ════════════════════════════════════════════════════════ -->
+
+  <!-- CDN Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/TextPlugin.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/CustomEase.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+
+  <!-- Core -->
+  <script src="js/core/config.js"></script>
+  <script src="js/core/state.js"></script>
+  <script src="js/core/app-controller.js"></script>
+
+  <!-- Systems -->
+  <script src="js/systems/performance.js"></script>
+  <script src="js/systems/galaxy-background.js"></script>
+  <script src="js/systems/three-background.js"></script>
+  <script src="js/systems/preloader.js"></script>
+  <script src="js/systems/audio-system.js"></script>
+
+  <!-- Engine -->
+  <script src="js/engine/animation-engine.js"></script>
+  <script src="js/engine/scene-manager.js"></script>
+  <script src="js/engine/interaction-engine.js"></script>
+
+  <!-- Main -->
+  <script src="js/main/script.js"></script>
+
+</body>
+</html>
